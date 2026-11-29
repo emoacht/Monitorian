@@ -377,8 +377,9 @@ internal class DisplayConfig
 		[DataMember(Order = 1)]
 		public string DisplayName { get; }
 
-		[DataMember(Order = 2)]
 		public ConnectionType Connection { get; }
+		[DataMember(Order = 2, Name = nameof(Connection))]
+		private string _connectionString;
 
 		[DataMember(Order = 3)]
 		public bool IsInternal { get; }
@@ -400,6 +401,7 @@ internal class DisplayConfig
 		[OnSerializing]
 		private void OnSerializing(StreamingContext context)
 		{
+			_connectionString = Connection.ToString();
 			_displayIdSetString = DisplayIdSet.ToString();
 		}
 

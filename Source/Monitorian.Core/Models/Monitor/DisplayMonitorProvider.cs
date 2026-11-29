@@ -37,8 +37,9 @@ internal class DisplayMonitorProvider
 		/// <summary>
 		/// Connection type
 		/// </summary>
-		[DataMember(Order = 2)]
 		public ConnectionType Connection { get; }
+		[DataMember(Order = 2, Name = nameof(Connection))]
+		private string _connectionString;
 
 		/// <summary>
 		/// Whether the display is connected internally
@@ -63,6 +64,12 @@ internal class DisplayMonitorProvider
 		/// </summary>
 		[DataMember(Order = 6)]
 		public float PhysicalDiagonalLength { get; }
+
+		[OnSerializing]
+		private void OnSerializing(StreamingContext context)
+		{
+			_connectionString = Connection.ToString();
+		}
 
 		internal DisplayItem(
 			string deviceInstanceId,

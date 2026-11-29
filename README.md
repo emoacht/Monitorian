@@ -62,7 +62,7 @@ Additional languages:
    ```
 
  * Other:<br>
-:floppy_disk: [Installer](https://github.com/emoacht/Monitorian/releases/download/4.16.14-Installer/MonitorianInstaller41614.zip)
+:floppy_disk: [Installer](https://github.com/emoacht/Monitorian/releases/download/4.16.15-Installer/MonitorianInstaller41615.zip)
 
 ## Install/Uninstall
 

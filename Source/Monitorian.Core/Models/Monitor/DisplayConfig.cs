@@ -329,14 +329,14 @@ internal class DisplayConfig
 		DISPLAYCONFIG_OUTPUT_TECHNOLOGY_D_JPN = 8,
 		DISPLAYCONFIG_OUTPUT_TECHNOLOGY_SDI = 9,
 		DISPLAYCONFIG_OUTPUT_TECHNOLOGY_DISPLAYPORT_EXTERNAL = 10,
-		DISPLAYCONFIG_OUTPUT_TECHNOLOGY_DISPLAYPORT_EMBEDDED = 11,
+		DISPLAYCONFIG_OUTPUT_TECHNOLOGY_DISPLAYPORT_EMBEDDED = 11, // eDP
 		DISPLAYCONFIG_OUTPUT_TECHNOLOGY_UDI_EXTERNAL = 12,
 		DISPLAYCONFIG_OUTPUT_TECHNOLOGY_UDI_EMBEDDED = 13,
 		DISPLAYCONFIG_OUTPUT_TECHNOLOGY_SDTVDONGLE = 14,
 		DISPLAYCONFIG_OUTPUT_TECHNOLOGY_MIRACAST = 15,
 		DISPLAYCONFIG_OUTPUT_TECHNOLOGY_INDIRECT_WIRED = 16,
 		DISPLAYCONFIG_OUTPUT_TECHNOLOGY_INDIRECT_VIRTUAL = 17,
-		DISPLAYCONFIG_OUTPUT_TECHNOLOGY_DISPLAYPORT_USB_TUNNEL = 18,
+		DISPLAYCONFIG_OUTPUT_TECHNOLOGY_DISPLAYPORT_USB_TUNNEL = 18, // Possible with USB4 and Thunderbolt 3 or newer
 		DISPLAYCONFIG_OUTPUT_TECHNOLOGY_INTERNAL = 0x80000000,
 		DISPLAYCONFIG_OUTPUT_TECHNOLOGY_FORCE_UINT32 = 0xFFFFFFFF
 	}
@@ -377,30 +377,35 @@ internal class DisplayConfig
 		[DataMember(Order = 1)]
 		public string DisplayName { get; }
 
+		public uint OutputTechnology { get; }
+		[DataMember(Order = 2, Name = nameof(OutputTechnology))]
+		private string _outputTechnologyString;
+
 		public ConnectionType Connection { get; }
-		[DataMember(Order = 2, Name = nameof(Connection))]
+		[DataMember(Order = 3, Name = nameof(Connection))]
 		private string _connectionString;
 
-		[DataMember(Order = 3)]
+		[DataMember(Order = 4)]
 		public bool IsInternal { get; }
 
-		[DataMember(Order = 4)]
+		[DataMember(Order = 5)]
 		public float RefreshRate { get; }
 
-		[DataMember(Order = 5)]
+		[DataMember(Order = 6)]
 		public bool IsAvailable { get; }
 
 		public DisplayIdSet DisplayIdSet { get; }
-		[DataMember(Order = 6, Name = nameof(DisplayIdSet))]
+		[DataMember(Order = 7, Name = nameof(DisplayIdSet))]
 		private string _displayIdSetString;
 
 		// Added for debugging
-		[DataMember(Order = 7)]
+		[DataMember(Order = 8)]
 		public int DisplayIndex { get; }
 
 		[OnSerializing]
 		private void OnSerializing(StreamingContext context)
 		{
+			_outputTechnologyString = OutputTechnologyHelper.GetShortName(OutputTechnology);
 			_connectionString = Connection.ToString();
 			_displayIdSetString = DisplayIdSet.ToString();
 		}
@@ -408,6 +413,7 @@ internal class DisplayConfig
 		public DisplayItem(
 			string deviceInstanceId,
 			string displayName,
+			uint outputTechnology,
 			ConnectionType connection,
 			bool isInternal,
 			float refreshRate,
@@ -417,6 +423,7 @@ internal class DisplayConfig
 		{
 			this.DeviceInstanceId = deviceInstanceId;
 			this.DisplayName = displayName;
+			this.OutputTechnology = outputTechnology;
 			this.Connection = connection;
 			this.IsInternal = isInternal;
 			this.RefreshRate = refreshRate;
@@ -473,6 +480,7 @@ internal class DisplayConfig
 			yield return new DisplayItem(
 				deviceInstanceId: deviceInstanceId,
 				displayName: targetDeviceName.monitorFriendlyDeviceName,
+				outputTechnology: (uint)targetDeviceName.outputTechnology,
 				connection: ConnectionTypeConverter.Convert(targetDeviceName.outputTechnology),
 				isInternal: (targetDeviceName.outputTechnology is DISPLAYCONFIG_VIDEO_OUTPUT_TECHNOLOGY.DISPLAYCONFIG_OUTPUT_TECHNOLOGY_INTERNAL),
 				refreshRate: displayPath.targetInfo.refreshRate.Numerator / (float)displayPath.targetInfo.refreshRate.Denominator,
@@ -623,4 +631,27 @@ internal class DisplayIdSet(DisplayConfig.LUID adapterId, uint id)
 	public readonly uint Id = id;
 
 	public override string ToString() => $"{highPart:x8}-{lowPart:x8}_{Id}";
+}
+
+internal static class OutputTechnologyHelper
+{
+	public static string GetShortName(uint outputTechnology)
+	{
+		var name = Enum.GetName(typeof(DisplayConfig.DISPLAYCONFIG_VIDEO_OUTPUT_TECHNOLOGY), outputTechnology);
+		if (name is null)
+			return outputTechnology.ToString();
+
+		var segments = name.Substring("DISPLAYCONFIG_OUTPUT_TECHNOLOGY_".Length)
+			.Split(['_'], StringSplitOptions.RemoveEmptyEntries)
+			.Select(x => x switch
+			{
+				"HD15" or "DVI" or "HDMI" or "LVDS" or "SDI" or "USB" => x,
+				"DISPLAYPORT" => "DisplayPort",
+				_ => GetFirstUpperThenLower(x)
+			});
+
+		return string.Join(string.Empty, segments);
+
+		static string GetFirstUpperThenLower(string source) => char.ToUpperInvariant(source[0]) + source.Substring(1).ToLowerInvariant();
+	}
 }

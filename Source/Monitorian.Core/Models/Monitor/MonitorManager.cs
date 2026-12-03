@@ -73,7 +73,7 @@ internal class MonitorManager
 		}
 	}
 
-	public class MonitorItemSource : IMonitorSource
+	private class MonitorItemSource : IMonitorSource
 	{
 		private readonly IMonitor _monitor;
 
@@ -98,7 +98,7 @@ internal class MonitorManager
 		public void Dispose() { }
 	}
 
-	public class DdcMonitorItemSource : IMonitorSource
+	private class DdcMonitorItemSource : IMonitorSource
 	{
 		public string DeviceInstanceId { get; }
 		private readonly string _description;
@@ -217,7 +217,7 @@ internal class MonitorManager
 		public override string ToString()
 		{
 			return SimpleSerialization.Serialize(
-				(nameof(Type), this.GetType().Name),
+				(nameof(Type), nameof(DdcMonitorItemSource)),
 				(nameof(DeviceInstanceId), DeviceInstanceId),
 				(nameof(IMonitor.Description), _description),
 				(nameof(IMonitor.DisplayIndex), _displayIndex),
@@ -364,6 +364,39 @@ internal class MonitorManager
 			}
 		}
 
+		// Obtained by WMI
+		foreach (var desktopItem in MSMonitor.EnumerateDesktopMonitors())
+		{
+			if (desktopItem.BrightnessLevels is not { Length: > 0 })
+				continue;
+
+			foreach (var handleItem in handleItems)
+			{
+				// BasicItem.IsInternal should not be a match condition here because a gray-area monitor whose
+				// output technology is other than internal can still be controllable by WMI.
+				int index = basicItems.FindIndex(x =>
+					(x.DisplayIndex == handleItem.DisplayIndex) &&
+					desktopItem.InstanceName.StartsWith(x.DeviceInstanceId, StringComparison.OrdinalIgnoreCase));
+				if (index < 0)
+					continue;
+
+				var basicItem = basicItems[index];
+				sources.Add(new MonitorItemSource(new WmiMonitorItem(
+					deviceInstanceId: basicItem.DeviceInstanceId,
+					description: basicItem.AlternativeDescription,
+					displayIndex: basicItem.DisplayIndex,
+					monitorIndex: basicItem.MonitorIndex,
+					monitorRect: handleItem.MonitorRect,
+					connection: basicItem.Connection,
+					isInternal: basicItem.IsInternal,
+					brightnessLevels: desktopItem.BrightnessLevels)));
+
+				basicItems.RemoveAt(index);
+				if (basicItems.Count == 0)
+					return sources.ToArray();
+			}
+		}
+
 		// Obtained by DDC/CI
 		var physicalItemsTasks = handleItems
 			.Select(x => Task.Run(() => (
@@ -409,41 +442,7 @@ internal class MonitorManager
 			}
 		}
 
-		if (basicItems.Count == 0)
-			return sources.ToArray();
-
-		// Obtained by WMI
-		foreach (var desktopItem in MSMonitor.EnumerateDesktopMonitors())
-		{
-			if (desktopItem.BrightnessLevels is not { Length: > 0 })
-				continue;
-
-			foreach (var handleItem in handleItems)
-			{
-				int index = basicItems.FindIndex(x =>
-					(x.DisplayIndex == handleItem.DisplayIndex) &&
-					desktopItem.InstanceName.StartsWith(x.DeviceInstanceId, StringComparison.OrdinalIgnoreCase));
-				if (index < 0)
-					continue;
-
-				var basicItem = basicItems[index];
-				sources.Add(new MonitorItemSource(new WmiMonitorItem(
-					deviceInstanceId: basicItem.DeviceInstanceId,
-					description: basicItem.AlternativeDescription,
-					displayIndex: basicItem.DisplayIndex,
-					monitorIndex: basicItem.MonitorIndex,
-					monitorRect: handleItem.MonitorRect,
-					connection: basicItem.Connection,
-					isInternal: basicItem.IsInternal,
-					brightnessLevels: desktopItem.BrightnessLevels)));
-
-				basicItems.RemoveAt(index);
-				if (basicItems.Count == 0)
-					return sources.ToArray();
-			}
-		}
-
-		// Unreachable by HDR, DDC/CI, or WMI
+		// Unreachable by HDR, WMI, or DDC/CI
 		foreach (var basicItem in basicItems)
 		{
 			sources.Add(new MonitorItemSource(new UnreachableMonitorItem(

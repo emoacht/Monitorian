@@ -346,6 +346,9 @@ internal class MonitorManager
 					continue;
 
 				var basicItem = basicItems[index];
+				if (!DisplayConfig.IsHdr(basicItem.DisplayIdSet)) // Double-check
+					continue;
+
 				sources.Add(new MonitorItemSource(new HdrMonitorItem(
 					deviceInstanceId: basicItem.DeviceInstanceId,
 					description: basicItem.AlternativeDescription,

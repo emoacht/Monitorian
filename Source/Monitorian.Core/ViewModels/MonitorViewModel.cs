@@ -197,6 +197,7 @@ public class MonitorViewModel : ViewModelBase
 				{
 					case AccessStatus.NoLongerExist:
 					case AccessStatus.HandleClosed:
+					case AccessStatus.NotSupported:
 						_controller.OnMonitorsChangeFound();
 						break;
 				}
@@ -278,6 +279,7 @@ public class MonitorViewModel : ViewModelBase
 					case AccessStatus.TransmissionFailed:
 					case AccessStatus.NoLongerExist:
 					case AccessStatus.HandleClosed:
+					case AccessStatus.NotSupported:
 						_controller.OnMonitorsChangeFound();
 						break;
 				}

@@ -251,6 +251,16 @@ This function has been tested and worked well in most cases. Therefore, if a mon
 
 1. The monitor or the PC have issues including contact failure in connector. This is particularly the case for old monitors.
 
+### Preclear
+
+If a monitor is not shown even though it actually responds to brightness DDC/CI commands, its capabilities information may be invalid. In that case, you can explicitly tell this app to disregard the capabilities information for that monitor by using the `/preclear` option followed by its device instance ID:
+
+```
+/preclear "DISPLAY\XXX0000\1&0000000&0&UID0"
+```
+
+The device instance ID is shown in the monitor identity. Enter the option in `Command-line arguments` of the hidden menu (click the app title at the top of the menu window three times) or in `%LOCALAPPDATA%\Monitorian\arguments.txt`, and then restart this app. The `/preclear` option applies to the specified monitor only.
+
 If you think it is worth to report, read [reporting](#reporting) and then create an issue with logs and other relevant information.
 
 ## Development

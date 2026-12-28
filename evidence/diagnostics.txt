@@ -1,0 +1,37 @@
+Monitorian + Titan Army P275MV MAX (EDID LHC90E2) — diagnostics
+=================================================================
+Date: 2026-12-28 (UTC+8)
+OS: Windows 10 22H2 19045.2251
+GPU: NVIDIA GeForce RTX 4060, driver 32.0.16.2140
+Connection: DisplayPort (DisplayPortExternal), direct, no adapter/dock
+Monitor: Titan Army P275MV MAX (EDID vendor+product: LHC90E2), native 3840x2160
+DeviceInstanceId: DISPLAY\LHC90E2\5&3dd7b0c&3&UID176389
+Windows HDR (advanced color): OFF; OSD DDC/CI: ON
+Monitorian: 4.16.16.0 (Windows installer). Upstream latest at time of writing: 4.16.17
+
+DDC/CI API results (dxva2, called directly)
+------------------------------------------
+GetCapabilitiesStringLength(...)   -> FALSE, error 0xC0262589 (ERROR_GRAPHICS_DDCCI_INVALID_MESSAGE_COMMAND)
+  repeated retries also return 0xC026258B (ERROR_GRAPHICS_DDCCI_INVALID_MESSAGE_CHECKSUM)
+GetMonitorCapabilities(...)        -> FALSE, 0xC0262589
+GetVCPFeatureAndVCPFeatureReply(0x10, brightness) -> TRUE
+  e.g. current=17 max=100; SetVCPFeature(0x10,22) then read back 22 (confirmed); restored 17
+  another run: 15 -> 30 -> 15, read back 30 then 15 (confirmed)
+GetVCPFeatureAndVCPFeatureReply(0x12, contrast)   -> TRUE (50/100)
+Other VCP reads tried: 0x60, 0x8D, 0xDF etc.
+
+For comparison, the other display (G52, DISPLAY\SAC2453\5&3dd7b0c&3&UID176384)
+returns a normal capabilities string including vcp(... 10 ...) and is controllable.
+The P275MV MAX capability query is intermittent: occasionally GetCapabilitiesStringLength returns a string.
+
+/preclear workaround
+---------------------
+%LOCALAPPDATA%\Monitorian\arguments.txt:
+/preclear "DISPLAY\LHC90E2\5&3dd7b0c&3&UID176389"
+
+After restart, Monitorian's monitor item data (via UI Automation) showed:
+  IsReachable: true, IsBrightnessSupported: true, IsPrecleared: true, Brightness: 15
+The brightness slider was moved 15 -> 30 -> 15 and VCP 0x10 read back 30 then 15 (confirmed).
+
+probe.log is Monitorian's own 'Probe into monitors' JSON, saved in this folder.
+operation.log: not captured in this session.

@@ -1,0 +1,176 @@
+[Date: 2026-12-28 18:35:17 Ver: 4.16.16]
+{
+  "System": "Manufacturer: Micro-Star International Co., Ltd., Model: MS-7C95, OS: 10.0.19045.0",
+  "Device Context - DeviceItems": [
+    {
+      "DeviceInstanceId": "DISPLAY\\SAC2453\\5&3dd7b0c&3&UID176384",
+      "Description": "Generic PnP Monitor",
+      "DisplayIndex": 1,
+      "MonitorIndex": 0
+    },
+    {
+      "DeviceInstanceId": "DISPLAY\\LHC90E2\\5&3dd7b0c&3&UID176389",
+      "Description": "Generic PnP Monitor",
+      "DisplayIndex": 2,
+      "MonitorIndex": 0
+    }
+  ],
+  "Display Monitor - DisplayItems": [
+    {
+      "DeviceInstanceId": "DISPLAY\\SAC2453\\5&3dd7b0c&3&UID176384",
+      "DisplayName": "G52",
+      "Connection": "DisplayPort",
+      "IsInternal": false,
+      "NativeResolution": {
+        "_height": 1440,
+        "_width": 2560
+      },
+      "PhysicalSize": {
+        "_height": 11.653543472290039,
+        "_width": 20.748031616210938
+      },
+      "PhysicalDiagonalLength": 23.7967625
+    },
+    {
+      "DeviceInstanceId": "DISPLAY\\LHC90E2\\5&3dd7b0c&3&UID176389",
+      "DisplayName": "P275MV MAX",
+      "Connection": "DisplayPort",
+      "IsInternal": false,
+      "NativeResolution": {
+        "_height": 2160,
+        "_width": 3840
+      },
+      "PhysicalSize": {
+        "_height": 13.228346824645996,
+        "_width": 23.503936767578125
+      },
+      "PhysicalDiagonalLength": 26.9708023
+    }
+  ],
+  "Display Config - DisplayItems": [
+    {
+      "DeviceInstanceId": "DISPLAY\\SAC2453\\5&3dd7b0c&3&UID176384",
+      "DisplayName": "G52",
+      "OutputTechnology": "DisplayPortExternal",
+      "Connection": "DisplayPort",
+      "IsInternal": false,
+      "RefreshRate": 179.999,
+      "IsAvailable": true,
+      "DisplayIdSet": "00000000-0000d688_176384",
+      "DisplayIndex": 1
+    },
+    {
+      "DeviceInstanceId": "DISPLAY\\LHC90E2\\5&3dd7b0c&3&UID176389",
+      "DisplayName": "P275MV MAX",
+      "OutputTechnology": "DisplayPortExternal",
+      "Connection": "DisplayPort",
+      "IsInternal": false,
+      "RefreshRate": 170,
+      "IsAvailable": true,
+      "DisplayIdSet": "00000000-0000d688_176389",
+      "DisplayIndex": 2
+    }
+  ],
+  "Display Information - DisplayItems": [
+    {
+      "DisplayIndex": 1,
+      "DisplayItem": {
+        "IsHighDynamicRangeSupported": false,
+        "AdvancedColorKind": null,
+        "SdrWhiteLevel": null,
+        "MinLuminance": null,
+        "MaxLuminance": null
+      }
+    },
+    {
+      "DisplayIndex": 2,
+      "DisplayItem": {
+        "IsHighDynamicRangeSupported": false,
+        "AdvancedColorKind": null,
+        "SdrWhiteLevel": null,
+        "MinLuminance": null,
+        "MaxLuminance": null
+      }
+    }
+  ],
+  "Device Installation - InstalledItems": [
+    {
+      "DeviceInstanceId": "DISPLAY\\SAC2453\\5&3DD7B0C&3&UID176384",
+      "Description": "通用即插即用监视器",
+      "IsRemovable": true,
+      "Manufacture": "SAC",
+      "Date": "2023-W01"
+    },
+    {
+      "DeviceInstanceId": "DISPLAY\\LHC90E2\\5&3DD7B0C&3&UID176389",
+      "Description": "通用即插即用监视器",
+      "IsRemovable": true,
+      "Manufacture": "LHC",
+      "Date": "2025-W47"
+    }
+  ],
+  "Monitor Configuration - PhysicalItems": [
+    {
+      "Key": {
+        "DisplayIndex": 1,
+        "MonitorRect": "Location:-1440,-207, Size:1440,2560"
+      },
+      "Value": [
+        {
+          "Description": "Generic PnP Monitor",
+          "MonitorIndex": 0,
+          "Capability": {
+            "IsHighLevelBrightnessSupported": false,
+            "IsLowLevelBrightnessSupported": false,
+            "IsContrastSupported": false,
+            "IsPrecleared": false,
+            "CapabilitiesString": null,
+            "CapabilitiesReport": null,
+            "CapabilitiesData": null,
+            "Elapsed": 0
+          },
+          "GetBrightness": "Success: False",
+          "SetBrightness": "Success: True, Match: False (Expected: 77, Actual: 15)",
+          "GetContrast": "Success: False",
+          "SetContrast": "Success: True, Match: True (Expected: 0, Actual: 0)"
+        }
+      ]
+    },
+    {
+      "Key": {
+        "DisplayIndex": 2,
+        "MonitorRect": "Location:0,0, Size:3072,1728"
+      },
+      "Value": [
+        {
+          "Description": "Generic PnP Monitor",
+          "MonitorIndex": 0,
+          "Capability": {
+            "IsHighLevelBrightnessSupported": false,
+            "IsLowLevelBrightnessSupported": false,
+            "IsContrastSupported": false,
+            "IsPrecleared": false,
+            "CapabilitiesString": null,
+            "CapabilitiesReport": null,
+            "CapabilitiesData": null,
+            "Elapsed": 0
+          },
+          "GetBrightness": "Success: False",
+          "SetBrightness": "Success: True, Match: False (Expected: 90, Actual: 0)",
+          "GetContrast": "Success: False",
+          "SetContrast": "Success: True, Match: False (Expected: 71, Actual: 50)"
+        }
+      ]
+    }
+  ],
+  "MSMonitorClass - DesktopItems": [ ],
+  "ElapsedTime": [
+    "DeviceItems             -> 0.009",
+    "DisplayMonitorItems     -> 0.024",
+    "DisplayConfigItems      -> 0.009",
+    "DisplayInformationItems -> 0.010",
+    "InstalledItems          -> 0.010",
+    "PhysicalItems           -> 2.020",
+    "DesktopItems            -> 1.013"
+  ]
+}
